@@ -1,0 +1,15 @@
+{% extends 'Home.html'%}
+
+{% block content %} 
+<div class ="formbody">
+    <form action="" method="POST">
+        {% csrf_token %}
+        <p class ="item">Are you sure you want to delete "{{object}}" ?</p>
+
+        <p onclick="history.back()" class = 'Back'>Go Back</p>
+        <input type="submit" value="Confirm" class= "button" style="margin-left:20px;"> 
+    </form>
+</div>
+
+
+{% endblock content %}

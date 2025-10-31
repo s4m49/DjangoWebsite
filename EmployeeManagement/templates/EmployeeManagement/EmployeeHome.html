@@ -1,0 +1,52 @@
+{% extends 'Home.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class='searchbody'>
+    <form action ='{% url "Employee-Home" %}' method='get'>
+        <label for='fromInput#search' class = 'Search_Text'> Search Employees: </label>
+        <input name ='EmployeeSearch'  type='Text' placeholder="Search an Employee" id ='fromInput#search' class='fieldName' value='{{EmployeeSearch}}' />
+        <input class='Addbutton' type="submit" value='Search' />
+    </form>
+
+    <a href ="{% url 'create-employee' %}">
+        <button class ='Addbutton'>
+            Add Employee
+        </button>
+    </a>
+</div>
+
+<div class='employeebackground'>
+    {% for employee in Employees %}
+        <a class='item' href= '{% url "Employee-Page" employee.EmployeeId%}'>
+            <div class ='Background'>
+                <img src='{{employee.EmployeePicture.url}}' class ='Profile'>
+                <span class='EmployeeText'><p class='item'>{{employee.EmployeeName}}</p></span>
+                <span class='EmployeeText'><p> Salary : {{employee.Salary}}</p></span> 
+                {% for tags in employee.tags.all %}
+                    <div class='TagPosition'>
+                        <span class ='Tag'>{{ tags }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </a>
+    {% endfor %}
+</div>
+
+
+<div class='Pages'>
+    <ul class='holder'>
+        {% for page in paginator.page_range %}
+        
+        {% if page == Employees.number%}
+        <li class='PagCurrent' ><a href='?page={{page}}' class='PagCurrent'>{{page}}</a></li>
+        {% else %}
+        <li class='Pagbutton' ><a href='?page={{page}}' class='Pagbutton'>{{page}}</a></li>
+        {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+
+
+{% endblock content %}  

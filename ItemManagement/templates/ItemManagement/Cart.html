@@ -1,0 +1,43 @@
+{% extends "Home.html" %}
+
+{% block content %}
+
+{% load static %}
+
+<!DOCTYPE HTML>
+
+<html>
+    <script src="{% static 'js/main.js' %}"></script>
+<body>
+
+<div class='Cart'>
+    
+    <h1 style='text-align:center;'>Cart</h1>
+    {% for item in list %}
+        {% for key,value in item.items %}
+            <div class ='CartItem'>
+                {{key}}: </br>
+                {{value}} </br>
+            </div>
+        {% endfor %}
+    {% endfor %}
+    <div class='TotalPrice'>
+        </br>
+        <h2>Total Price:</h1>
+        {{price.Total_Price}}
+    </div>
+    <a href="{% url 'delete-cart' %}"><button class ='button'>Delete Cart</button></a>
+    <a href="{% url 'Checkout' %}"><button class ='button'>Checkout</button></a>
+</div>
+<div class= 'searchbody'>
+    <input id='Search' onkeyup= 'getItems()' type ='text' name='search' placeholder="Search an Item" class='fieldName' >
+</div>
+<div class= 'item-wrapper'> 
+    <ul id = 'item-list'>
+
+    </ul>
+</div>
+<body>
+
+</html>
+{% endblock content %}

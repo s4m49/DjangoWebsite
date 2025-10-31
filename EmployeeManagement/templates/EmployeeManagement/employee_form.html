@@ -1,0 +1,25 @@
+{% extends "Home.html" %}
+
+{% block content %}
+
+<div class='formbody'>
+    <form action ="" method ="POST" enctype='multipart/form-data'>
+        {% csrf_token %}
+        {%for field in form%}
+            <div class="form">
+                <div class ='formtext'>{{field.label}}:</div>
+                {{field}}
+            </div>
+        {%endfor%}
+        <input type ="submit" class="button">
+        <p onclick="history.back()" class = 'Back'>Go Back</p>
+    </form>
+</div>
+
+{% endblock  %}
+
+
+
+
+
+

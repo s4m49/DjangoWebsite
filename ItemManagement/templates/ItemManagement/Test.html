@@ -1,0 +1,46 @@
+{% extends 'Home.html'%}
+
+{% block content %}
+
+<div class='searchbody'>
+    <form action ='{% url "home" %}' method='get'>
+        <label for='fromInput#search' class = 'Search_Text'> Search Items: </label>
+        <input name ='ItemSearch'  type='Text' placeholder="Search an Item" id ='fromInput#search' class='fieldName' value='{{ItemSearch}}' />
+        <input class='Addbutton' type="submit" value='Search' />
+    </form>
+
+    <a href ="{% url 'create-item' %}">
+        <button class ='Addbutton'>
+            Add Item
+        </button>
+    </a>
+</div>
+<div class='card'>
+    {% for item in Items %}
+    
+    <div class ='itembody'>
+        <div class='iteminfo'>
+            <p class='item'> {{item}} , Price : {{item.ItemPrice}} </p>
+            <p class='item'>Quantity : {{item.ItemQuantity}}</p>
+        </div>
+        <div class="button_order">
+            <a href="{% url 'update-item' item.Itemid %}"><button class ='button'>Update</button></a> 
+            <a href="{% url 'delete-item' item.Itemid %}"><button class ='button'>Delete</button></a>
+        </div> 
+    </div>
+    {% endfor %}
+</div>
+
+<div class='Pages'>
+    <ul class='holder'>
+        {% for page in paginator.page_range %}
+            {% if page == Items.number%}
+                <li class='PagCurrent' ><a href='?page={{page}}' class='PagCurrent'>{{page}}</a></li>
+            {% else %}
+                <li class='Pagbutton' ><a href='?page={{page}}' class='Pagbutton'>{{page}}</a></li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

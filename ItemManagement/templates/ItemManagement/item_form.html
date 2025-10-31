@@ -1,0 +1,22 @@
+{% extends 'Home.html'%}
+
+{% block content %}
+
+{% load static %}
+<div class='formbody'>
+<form action ="" method ="POST">
+    {% csrf_token %}
+    {%for field in form%}
+    {% comment "Here we are looping through the fields" %}{% endcomment %}
+    {% comment "and outputting the field labels ie ItemName" %}{% endcomment %}
+        <div class="form">
+            <div class ='formtext'>{{field.label}}:</div>
+            {{field}}
+        </div>
+    {%endfor%}
+    <input type ="submit" class="button">
+    <p onclick="history.back()" class = 'Back'>Go Back</p>
+    {% comment "Sumbit and go back button" %}{% endcomment %}
+</form>
+</div>
+{% endblock %}

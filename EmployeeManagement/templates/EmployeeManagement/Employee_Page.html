@@ -1,0 +1,31 @@
+{% extends 'Home.html' %}
+
+{% block content %}
+<div class='EmployeePage'>
+    <div class='EmployeeProfile'>
+        <div class='EmployeeBorder'>
+            <img src='{{employee.EmployeePicture.url}}' class='EmployeePicture' alt="Circular Image">
+        </div>
+        <span class='EmployeeCard'>
+        <h2 class='EmployeeText'>{{ employee.EmployeeName }}</h2>
+        <p> Salary: {{ employee.Salary}} </p>
+        <p>Job Position:</p>
+        {% for tag in employee.tags.all %}
+            <div class='TagPosition'>
+                <span class ='Tag'>{{tag}}</span>
+            </div>
+        {% endfor %}  
+    </div>
+    <div class ='EmployeeSummary'>
+        <h1>Employee Description:</h1>
+        <p class='limit'>{{employee.Description}}</p>
+        <h2>Employee Join Date:</h2>
+        <p class='limit'>{{employee.created}}<p>
+    </div>
+</div>
+<div class="button_employee">
+    <a href='{% url "update-employee" employee.EmployeeId %}'><button class ='button'>Update</button></a> 
+    <a href='{% url "delete-employee" employee.EmployeeId %}'><button class ='button'>Delete</button></a>
+</div>        
+
+{% endblock content %}

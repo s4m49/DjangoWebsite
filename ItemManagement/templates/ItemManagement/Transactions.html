@@ -1,0 +1,36 @@
+{% extends "home.html" %}
+
+{% block content %}
+<div class='searchbody'>
+    <form action ='{% url "transaction" %}' method='get'>
+        <label for='fromInput#search' class = 'Search_Text'> Search Transactions: </label>
+        <input name ='TransactionSearch'  type='Text' placeholder="Search a Transaction" id ='fromInput#search' class='fieldName' value='{{TransactionSearch}}' />
+        <input class='Addbutton' type="submit" value='Search' />
+        </br>
+        <p> Note that time searched by 24 hour clock.</p>
+    </form>
+</div>
+
+{% for transaction in Transactions %}
+    <a class='item' href= '{% url "transaction-page" transaction.Transactionid%}'>
+        <div class = 'Transaction'>
+            {{transaction.Transactionid}}, {{transaction.created}}
+        </div>
+    </a> 
+{% endfor %}
+
+
+
+<div class='Pages'>
+    <ul class='holder'>
+        {% for page in paginator.page_range %}
+            {% if page == Transactions.number%}
+                <li class='PagCurrent' ><a href='?page={{page}}' class='PagCurrent'>{{page}}</a></li>
+            {% else %}
+                <li class='Pagbutton' ><a href='?page={{page}}' class='Pagbutton'>{{page}}</a></li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock content %}

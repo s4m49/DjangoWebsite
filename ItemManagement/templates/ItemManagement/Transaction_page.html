@@ -1,0 +1,13 @@
+{% extends "home.html" %}
+
+{% block content %}
+
+
+<div class ='TransactionSummary'>
+    <h1>Transaction Summary:</h1>
+    <p class='limit'>{{transaction.TransactionDescription}}</p>
+    <h2> Date:</h2>
+    <p class'limit'>{{transaction.created}}</p>
+</div>
+
+{% endblock content %}

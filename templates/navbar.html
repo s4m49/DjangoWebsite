@@ -1,0 +1,23 @@
+{% load static %}
+<div class ='navbody'>
+    <a href='{% url "home" %}'><h1 id ="logo">POS</h1></a>
+    <a href='{% url "home" %}'>
+        <span class ="Header">
+            Items</span>
+
+    <a href ='{% url "Employee-Home" %}'>
+        <span class ="Header">
+            Employees</span>
+    </a>
+
+    <a href ='{% url "cart" %}'>
+        <span class ="Header">
+            Cart</span>
+    </a>
+
+    <a href ='{% url "transaction" %}'>
+        <span class ="Header">
+            Transactions</span>
+    </a>
+</div>
+
